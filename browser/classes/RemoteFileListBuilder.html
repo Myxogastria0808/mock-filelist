@@ -10,12 +10,15 @@
 <ul class="tsd-breadcrumb" aria-label="Breadcrumb">
 <li><a href="" aria-current="page">RemoteFileListBuilder</a></li></ul>
 <h1>Class RemoteFileListBuilder</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>Builds a <code>FileList</code> (or a <code>File[]</code>) from files on the Internet, <code>Blob</code>s and <code>File</code> objects.</p>
+</div></section>
 <section class="tsd-panel">
 <h4>Implements</h4>
 <ul class="tsd-hierarchy">
 <li><span class="tsd-signature-type">RemoteFileListBuilderType</span></li></ul></section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/a1332b01f89f083a4dee916ab510be966121f5a6/packages/browser/src/lib/remote.mts#L6">remote.mts:6</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/00848e1cdf9132eddfb021e04100b0d154e7ade0/packages/browser/src/lib/remote.mts#L6">remote.mts:6</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -55,6 +58,8 @@
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="addblob-1"><span class="tsd-kind-call-signature">addBlob</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">blob</span><span class="tsd-signature-symbol">:</span> <a href="../types/BlobFileSource.html" class="tsd-signature-type tsd-kind-type-alias">BlobFileSource</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">this</span><a href="#addblob-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Adds a file created from a <code>Blob</code>.</p>
+</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
@@ -62,27 +67,31 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of RemoteFileListBuilderType.addBlob</p>
 <ul>
-<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/a1332b01f89f083a4dee916ab510be966121f5a6/packages/browser/src/lib/remote.mts#L9">remote.mts:9</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/00848e1cdf9132eddfb021e04100b0d154e7ade0/packages/browser/src/lib/remote.mts#L10">remote.mts:10</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="addblobs"><span>add<wbr/>Blobs</span><a href="#addblobs" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="addblobs-1"><span class="tsd-kind-call-signature">addBlobs</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">blobs</span><span class="tsd-signature-symbol">:</span> <a href="../types/BlobFileSource.html" class="tsd-signature-type tsd-kind-type-alias">BlobFileSource</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">this</span><a href="#addblobs-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="addblobs-1"><span class="tsd-kind-call-signature">addBlobs</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">blobs</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Iterable</span><span class="tsd-signature-symbol">&lt;</span><a href="../types/BlobFileSource.html" class="tsd-signature-type tsd-kind-type-alias">BlobFileSource</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">this</span><a href="#addblobs-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Adds files created from <code>Blob</code>s.</p>
+</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">blobs</span>: <a href="../types/BlobFileSource.html" class="tsd-signature-type tsd-kind-type-alias">BlobFileSource</a><span class="tsd-signature-symbol">[]</span></span></li></ul></div>
+<li><span><span class="tsd-kind-parameter">blobs</span>: <span class="tsd-signature-type">Iterable</span><span class="tsd-signature-symbol">&lt;</span><a href="../types/BlobFileSource.html" class="tsd-signature-type tsd-kind-type-alias">BlobFileSource</a><span class="tsd-signature-symbol">&gt;</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of RemoteFileListBuilderType.addBlobs</p>
 <ul>
-<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/a1332b01f89f083a4dee916ab510be966121f5a6/packages/browser/src/lib/remote.mts#L17">remote.mts:17</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/00848e1cdf9132eddfb021e04100b0d154e7ade0/packages/browser/src/lib/remote.mts#L16">remote.mts:16</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="addfile"><span>add<wbr/>File</span><a href="#addfile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="addfile-1"><span class="tsd-kind-call-signature">addFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">file</span><span class="tsd-signature-symbol">:</span> <a href="../types/RemoteFileSource.html" class="tsd-signature-type tsd-kind-type-alias">RemoteFileSource</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">this</span><a href="#addfile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Adds a file fetched from a URL. A failed request rejects the promise returned by the build method.</p>
+</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
@@ -90,13 +99,15 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of RemoteFileListBuilderType.addFile</p>
 <ul>
-<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/a1332b01f89f083a4dee916ab510be966121f5a6/packages/browser/src/lib/remote.mts#L27">remote.mts:27</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/00848e1cdf9132eddfb021e04100b0d154e7ade0/packages/browser/src/lib/remote.mts#L24">remote.mts:24</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="addfileobject"><span>add<wbr/>File<wbr/>Object</span><a href="#addfileobject" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="addfileobject-1"><span class="tsd-kind-call-signature">addFileObject</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">file</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">File</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">this</span><a href="#addfileobject-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Adds an existing <code>File</code> object.</p>
+</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
@@ -104,13 +115,15 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of RemoteFileListBuilderType.addFileObject</p>
 <ul>
-<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/a1332b01f89f083a4dee916ab510be966121f5a6/packages/browser/src/lib/remote.mts#L39">remote.mts:39</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/00848e1cdf9132eddfb021e04100b0d154e7ade0/packages/browser/src/lib/remote.mts#L38">remote.mts:38</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="addfileobjects"><span>add<wbr/>File<wbr/>Objects</span><a href="#addfileobjects" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="addfileobjects-1"><span class="tsd-kind-call-signature">addFileObjects</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">files</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Iterable</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">File</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">this</span><a href="#addfileobjects-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Adds existing <code>File</code> objects (<code>File[]</code>, <code>FileList</code> or any other iterable).</p>
+</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
@@ -118,41 +131,47 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of RemoteFileListBuilderType.addFileObjects</p>
 <ul>
-<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/a1332b01f89f083a4dee916ab510be966121f5a6/packages/browser/src/lib/remote.mts#L44">remote.mts:44</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/00848e1cdf9132eddfb021e04100b0d154e7ade0/packages/browser/src/lib/remote.mts#L44">remote.mts:44</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="addfiles"><span>add<wbr/>Files</span><a href="#addfiles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="addfiles-1"><span class="tsd-kind-call-signature">addFiles</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">files</span><span class="tsd-signature-symbol">:</span> <a href="../types/RemoteFileSource.html" class="tsd-signature-type tsd-kind-type-alias">RemoteFileSource</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">this</span><a href="#addfiles-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="addfiles-1"><span class="tsd-kind-call-signature">addFiles</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">files</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Iterable</span><span class="tsd-signature-symbol">&lt;</span><a href="../types/RemoteFileSource.html" class="tsd-signature-type tsd-kind-type-alias">RemoteFileSource</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">this</span><a href="#addfiles-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Adds files fetched from URLs. A failed request rejects the promise returned by the build method.</p>
+</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">files</span>: <a href="../types/RemoteFileSource.html" class="tsd-signature-type tsd-kind-type-alias">RemoteFileSource</a><span class="tsd-signature-symbol">[]</span></span></li></ul></div>
+<li><span><span class="tsd-kind-parameter">files</span>: <span class="tsd-signature-type">Iterable</span><span class="tsd-signature-symbol">&lt;</span><a href="../types/RemoteFileSource.html" class="tsd-signature-type tsd-kind-type-alias">RemoteFileSource</a><span class="tsd-signature-symbol">&gt;</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">this</span></h4><aside class="tsd-sources">
 <p>Implementation of RemoteFileListBuilderType.addFiles</p>
 <ul>
-<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/a1332b01f89f083a4dee916ab510be966121f5a6/packages/browser/src/lib/remote.mts#L32">remote.mts:32</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/00848e1cdf9132eddfb021e04100b0d154e7ade0/packages/browser/src/lib/remote.mts#L30">remote.mts:30</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="build"><span>build</span><a href="#build" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="build-1"><span class="tsd-kind-call-signature">build</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">FileList</span><span class="tsd-signature-symbol">&gt;</span><a href="#build-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Waits for every request and creates a <code>FileList</code>.</p>
+</div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">FileList</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <p>Implementation of RemoteFileListBuilderType.build</p>
 <ul>
-<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/a1332b01f89f083a4dee916ab510be966121f5a6/packages/browser/src/lib/remote.mts#L51">remote.mts:51</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/00848e1cdf9132eddfb021e04100b0d154e7ade0/packages/browser/src/lib/remote.mts#L50">remote.mts:50</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="buildfilearray"><span>build<wbr/>File<wbr/>Array</span><a href="#buildfilearray" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="buildfilearray-1"><span class="tsd-kind-call-signature">buildFileArray</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">File</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span><a href="#buildfilearray-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Waits for every request and creates a <code>File[]</code>.</p>
+</div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">File</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <p>Implementation of RemoteFileListBuilderType.buildFileArray</p>
 <ul>
-<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/a1332b01f89f083a4dee916ab510be966121f5a6/packages/browser/src/lib/remote.mts#L55">remote.mts:55</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/Myxogastria0808/mock-filelist/blob/00848e1cdf9132eddfb021e04100b0d154e7ade0/packages/browser/src/lib/remote.mts#L55">remote.mts:55</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

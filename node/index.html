@@ -20,7 +20,7 @@
 <img src="https://img.shields.io/badge/-vitest-6e9f18?style=flat&amp;logo=vitest&amp;logoColor=ffffff" alt="Vitest">
 <img src="https://img.shields.io/badge/docs-typedoc-blue?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="Typedoc">
 <a href="#"><img src="https://img.shields.io/badge/RenovateBot-1A1F6C?logo=renovate&amp;logoColor=fff" alt="RenovateBot"></a></p>
-<p>This package is a mock generator of FileList and File type object for ES Modules users.</p>
+<p>This package is a mock generator of File and File[] objects for Node.js users. It needs no DOM.</p>
 <div class="tsd-alert tsd-alert-important"><div class="tsd-alert-title"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/icons.svg#icon-alertImportant"></use></svg><span>Important</span></div><p>
 Be sure to use the latest version.</p>
 </div>
@@ -50,7 +50,7 @@ Be sure to use the latest version.</p>
         </tr>
         <tr>
             <td><a href="https://www.npmjs.com/package/@mock-filelist/browser/">@mock-filelist/browser</a></td>
-            <td>Browser<br/>or</br/>Node + happy-dom</td>
+            <td>Browser<br/>or<br/>Node + happy-dom</td>
             <td>✅</td>
             <td>✅</td>
             <td>✅</td>
@@ -64,23 +64,103 @@ Be sure to use the latest version.</p>
             <td>❌</td>
             <td>✅</td>
             <td>✅</td>
-            <td>❌</td>
+            <td>✅</td>
         </tr>
     </tbody>
 </table>
-<div class="tsd-alert tsd-alert-warning"><div class="tsd-alert-title"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/icons.svg#icon-alertWarning"></use></svg><span>Warning</span></div><p>
-If you use <code>jsdom</code> instead of <code>happy-dom</code>, you <strong>cannot</strong> use <code>@mock-filelist/filelist</code> and <code>@mock-filelist/browser</code>.</p>
+<h2 id="how-to-use" class="tsd-anchor-link">How to Use<a href="#how-to-use" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="installation" class="tsd-anchor-link">Installation<a href="#installation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">install</span><span class="hl-1"> </span><span class="hl-3">--save-dev</span><span class="hl-1"> </span><span class="hl-2">@mock-filelist/node</span>
+</code><button type="button">Copy</button></pre>
+
+<p>This package needs no DOM. It supports both ES Modules and CommonJS, and creates <code>File[]</code> instead of <code>FileList</code>.</p>
+<h3 id="local-files" class="tsd-anchor-link">Local files<a href="#local-files" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>Relative paths are resolved from the current working directory.</p>
+<pre><code class="typescript"><span class="hl-4">import</span><span class="hl-1"> { </span><span class="hl-5">LocalFileArrayBuilder</span><span class="hl-1">, </span><span class="hl-5">LocalFileBuilder</span><span class="hl-1"> } </span><span class="hl-4">from</span><span class="hl-1"> </span><span class="hl-2">&#39;@mock-filelist/node&#39;</span><span class="hl-1">;</span><br/><br/><span class="hl-6">// File</span><br/><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-7">file</span><span class="hl-1">: </span><span class="hl-8">File</span><span class="hl-1"> = </span><span class="hl-3">new</span><span class="hl-1"> </span><span class="hl-0">LocalFileBuilder</span><span class="hl-1">()</span><br/><span class="hl-1">  .</span><span class="hl-0">addFile</span><span class="hl-1">({ </span><span class="hl-5">filePath:</span><span class="hl-1"> </span><span class="hl-2">&#39;test_assets/sample.png&#39;</span><span class="hl-1">, </span><span class="hl-5">name:</span><span class="hl-1"> </span><span class="hl-2">&#39;sample.png&#39;</span><span class="hl-1">, </span><span class="hl-5">mimeType:</span><span class="hl-1"> </span><span class="hl-2">&#39;image/png&#39;</span><span class="hl-1"> })</span><br/><span class="hl-1">  .</span><span class="hl-0">build</span><span class="hl-1">();</span><br/><br/><span class="hl-6">// File[]</span><br/><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-7">files</span><span class="hl-1">: </span><span class="hl-8">File</span><span class="hl-1">[] = </span><span class="hl-3">new</span><span class="hl-1"> </span><span class="hl-0">LocalFileArrayBuilder</span><span class="hl-1">()</span><br/><span class="hl-1">  .</span><span class="hl-0">addFile</span><span class="hl-1">({ </span><span class="hl-5">filePath:</span><span class="hl-1"> </span><span class="hl-2">&#39;test_assets/sample.png&#39;</span><span class="hl-1">, </span><span class="hl-5">name:</span><span class="hl-1"> </span><span class="hl-2">&#39;sample.png&#39;</span><span class="hl-1">, </span><span class="hl-5">mimeType:</span><span class="hl-1"> </span><span class="hl-2">&#39;image/png&#39;</span><span class="hl-1"> })</span><br/><span class="hl-1">  .</span><span class="hl-0">addBlob</span><span class="hl-1">({ </span><span class="hl-5">blob:</span><span class="hl-1"> </span><span class="hl-3">new</span><span class="hl-1"> </span><span class="hl-0">Blob</span><span class="hl-1">([</span><span class="hl-2">&#39;Hello, World!&#39;</span><span class="hl-1">]), </span><span class="hl-5">name:</span><span class="hl-1"> </span><span class="hl-2">&#39;hello.txt&#39;</span><span class="hl-1">, </span><span class="hl-5">mimeType:</span><span class="hl-1"> </span><span class="hl-2">&#39;text/plain&#39;</span><span class="hl-1"> })</span><br/><span class="hl-1">  .</span><span class="hl-0">addFileObject</span><span class="hl-1">(</span><span class="hl-5">file</span><span class="hl-1">)</span><br/><span class="hl-1">  .</span><span class="hl-0">build</span><span class="hl-1">();</span>
+</code><button type="button">Copy</button></pre>
+
+<h3 id="files-on-the-internet" class="tsd-anchor-link">Files on the Internet<a href="#files-on-the-internet" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-alert tsd-alert-important"><div class="tsd-alert-title"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/icons.svg#icon-alertImportant"></use></svg><span>Important</span></div><p>
+Unlike the other two packages, <code>addFile()</code> and <code>addFiles()</code> of the remote builders are asynchronous and <code>build()</code> is synchronous.
+Await <code>addFile()</code> before calling the next method. A failed request rejects the promise returned by <code>addFile()</code>.</p>
 </div>
+<pre><code class="typescript"><span class="hl-4">import</span><span class="hl-1"> { </span><span class="hl-5">RemoteFileArrayBuilder</span><span class="hl-1">, </span><span class="hl-5">RemoteFileBuilder</span><span class="hl-1"> } </span><span class="hl-4">from</span><span class="hl-1"> </span><span class="hl-2">&#39;@mock-filelist/node&#39;</span><span class="hl-1">;</span><br/><br/><span class="hl-6">// File</span><br/><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-7">fileBuilder</span><span class="hl-1"> = </span><span class="hl-3">new</span><span class="hl-1"> </span><span class="hl-0">RemoteFileBuilder</span><span class="hl-1">();</span><br/><span class="hl-4">await</span><span class="hl-1"> </span><span class="hl-5">fileBuilder</span><span class="hl-1">.</span><span class="hl-0">addFile</span><span class="hl-1">({ </span><span class="hl-5">url:</span><span class="hl-1"> </span><span class="hl-2">&#39;https://example.com/sample.png&#39;</span><span class="hl-1">, </span><span class="hl-5">name:</span><span class="hl-1"> </span><span class="hl-2">&#39;sample.png&#39;</span><span class="hl-1">, </span><span class="hl-5">mimeType:</span><span class="hl-1"> </span><span class="hl-2">&#39;image/png&#39;</span><span class="hl-1"> });</span><br/><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-7">remoteFile</span><span class="hl-1">: </span><span class="hl-8">File</span><span class="hl-1"> = </span><span class="hl-5">fileBuilder</span><span class="hl-1">.</span><span class="hl-0">build</span><span class="hl-1">();</span><br/><br/><span class="hl-6">// File[]</span><br/><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-7">arrayBuilder</span><span class="hl-1"> = </span><span class="hl-3">new</span><span class="hl-1"> </span><span class="hl-0">RemoteFileArrayBuilder</span><span class="hl-1">();</span><br/><span class="hl-4">await</span><span class="hl-1"> </span><span class="hl-5">arrayBuilder</span><span class="hl-1">.</span><span class="hl-0">addFiles</span><span class="hl-1">([</span><br/><span class="hl-1">  { </span><span class="hl-5">url:</span><span class="hl-1"> </span><span class="hl-2">&#39;https://example.com/1.png&#39;</span><span class="hl-1">, </span><span class="hl-5">name:</span><span class="hl-1"> </span><span class="hl-2">&#39;1.png&#39;</span><span class="hl-1">, </span><span class="hl-5">mimeType:</span><span class="hl-1"> </span><span class="hl-2">&#39;image/png&#39;</span><span class="hl-1"> },</span><br/><span class="hl-1">  { </span><span class="hl-5">url:</span><span class="hl-1"> </span><span class="hl-2">&#39;https://example.com/2.png&#39;</span><span class="hl-1">, </span><span class="hl-5">name:</span><span class="hl-1"> </span><span class="hl-2">&#39;2.png&#39;</span><span class="hl-1">, </span><span class="hl-5">mimeType:</span><span class="hl-1"> </span><span class="hl-2">&#39;image/png&#39;</span><span class="hl-1"> },</span><br/><span class="hl-1">]);</span><br/><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-7">remoteFiles</span><span class="hl-1">: </span><span class="hl-8">File</span><span class="hl-1">[] = </span><span class="hl-5">arrayBuilder</span><span class="hl-1">.</span><span class="hl-0">build</span><span class="hl-1">();</span>
+</code><button type="button">Copy</button></pre>
+
+<h3 id="merging" class="tsd-anchor-link">Merging<a href="#merging" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<pre><code class="typescript"><span class="hl-4">import</span><span class="hl-1"> { </span><span class="hl-5">MergeFileListBuilder</span><span class="hl-1"> } </span><span class="hl-4">from</span><span class="hl-1"> </span><span class="hl-2">&#39;@mock-filelist/node&#39;</span><span class="hl-1">;</span><br/><br/><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-7">merged</span><span class="hl-1">: </span><span class="hl-8">File</span><span class="hl-1">[] = </span><span class="hl-3">new</span><span class="hl-1"> </span><span class="hl-0">MergeFileListBuilder</span><span class="hl-1">().</span><span class="hl-0">addFileObjects</span><span class="hl-1">(</span><span class="hl-5">files</span><span class="hl-1">).</span><span class="hl-0">addFileObjects</span><span class="hl-1">(</span><span class="hl-5">remoteFiles</span><span class="hl-1">).</span><span class="hl-0">build</span><span class="hl-1">();</span>
+</code><button type="button">Copy</button></pre>
+
+<h3 id="api" class="tsd-anchor-link">API<a href="#api" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th><code>addFile()</code></th>
+<th><code>build()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LocalFileBuilder</code></td>
+<td>synchronous</td>
+<td><code>File</code></td>
+</tr>
+<tr>
+<td><code>LocalFileArrayBuilder</code></td>
+<td>synchronous</td>
+<td><code>File[]</code></td>
+</tr>
+<tr>
+<td><code>RemoteFileBuilder</code></td>
+<td>asynchronous</td>
+<td><code>File</code></td>
+</tr>
+<tr>
+<td><code>RemoteFileArrayBuilder</code></td>
+<td>asynchronous</td>
+<td><code>File[]</code></td>
+</tr>
+<tr>
+<td><code>MergeFileListBuilder</code></td>
+<td>-</td>
+<td><code>File[]</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>addFile(source)</code> / <code>addFiles(sources)</code></td>
+<td>Add local files (<code>filePath</code>) or files on the Internet (<code>url</code>)</td>
+</tr>
+<tr>
+<td><code>addBlob(source)</code> / <code>addBlobs(sources)</code></td>
+<td>Add files created from <code>Blob</code>s (<code>blob</code>)</td>
+</tr>
+<tr>
+<td><code>addFileObject(file)</code> / <code>addFileObjects(files)</code></td>
+<td>Add existing <code>File</code> objects</td>
+</tr>
+</tbody>
+</table>
+<p>Every source also has a <code>name</code> and a <code>mimeType</code>.
+The builders of a single <code>File</code> only have the singular methods and use the file added last; <code>build()</code> throws if no file has been added.
+<code>MergeFileListBuilder</code> only has <code>addFileObjects()</code>.</p>
 <h2 id="html-documentation" class="tsd-anchor-link">HTML Documentation<a href="#html-documentation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p><a href="https://myxogastria0808.github.io/mock-filelist/node/">https://myxogastria0808.github.io/mock-filelist/node/</a></p>
 <h2 id="example-mock-service-worker-vitest" class="tsd-anchor-link">Example (Mock Service Worker + Vitest)<a href="#example-mock-service-worker-vitest" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p><a href="https://github.com/Myxogastria0808/mock-filelist/blob/main/examples/node/">https://github.com/Myxogastria0808/mock-filelist/blob/main/examples/node/</a></p>
-<h2 id="test-result-generated-by-vitestcoverage-v8" class="tsd-anchor-link">Test Result Generated by @vitest/coverage-v8<a href="#test-result-generated-by-vitestcoverage-v8" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h2 id="test-coverage-generated-by-vitestcoverage-v8" class="tsd-anchor-link">Test Coverage Generated by @vitest/coverage-v8<a href="#test-coverage-generated-by-vitestcoverage-v8" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p><a href="https://myxogastria0808.github.io/mock-filelist/node/coverage/">https://myxogastria0808.github.io/mock-filelist/node/coverage/</a></p>
-<h2 id="test-coverage-generated-by-vitestui" class="tsd-anchor-link">Test Coverage Generated by @vitest/ui<a href="#test-coverage-generated-by-vitestui" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h2 id="test-result-generated-by-vitestui" class="tsd-anchor-link">Test Result Generated by @vitest/ui<a href="#test-result-generated-by-vitestui" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p><a href="https://myxogastria0808.github.io/mock-filelist/node/vitest/">https://myxogastria0808.github.io/mock-filelist/node/vitest/</a></p>
-<h2 id="how-to-use" class="tsd-anchor-link">How to Use<a href="#how-to-use" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>Coming Soon...</p>
 </div></div>
 <div class="col-sidebar">
 <div class="page-menu">
@@ -98,11 +178,18 @@ If you use <code>jsdom</code> instead of <code>happy-dom</code>, you <strong>can
 <h3>On This Page</h3></summary>
 <div class="tsd-accordion-details"><a href="#mock-filelistnode"><span>@mock-<wbr/>filelist/node</span></a>
 <ul>
+<li><a href="#how-to-use"><span>How to <wbr/>Use</span></a></li>
+<li>
+<ul>
+<li><a href="#installation"><span>Installation</span></a></li>
+<li><a href="#local-files"><span>Local files</span></a></li>
+<li><a href="#files-on-the-internet"><span>Files on the <wbr/>Internet</span></a></li>
+<li><a href="#merging"><span>Merging</span></a></li>
+<li><a href="#api"><span>API</span></a></li></ul></li>
 <li><a href="#html-documentation"><span>HTML <wbr/>Documentation</span></a></li>
 <li><a href="#example-mock-service-worker-vitest"><span>Example (<wbr/>Mock <wbr/>Service <wbr/>Worker + <wbr/>Vitest)</span></a></li>
-<li><a href="#test-result-generated-by-vitestcoverage-v8"><span>Test <wbr/>Result <wbr/>Generated by @vitest/coverage-<wbr/>v8</span></a></li>
-<li><a href="#test-coverage-generated-by-vitestui"><span>Test <wbr/>Coverage <wbr/>Generated by @vitest/ui</span></a></li>
-<li><a href="#how-to-use"><span>How to <wbr/>Use</span></a></li></ul></div></details></div>
+<li><a href="#test-coverage-generated-by-vitestcoverage-v8"><span>Test <wbr/>Coverage <wbr/>Generated by @vitest/coverage-<wbr/>v8</span></a></li>
+<li><a href="#test-result-generated-by-vitestui"><span>Test <wbr/>Result <wbr/>Generated by @vitest/ui</span></a></li></ul></div></details></div>
 <div class="site-menu">
 <nav class="tsd-navigation"><a href="modules.html">@mock-filelist/node</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
