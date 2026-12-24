@@ -43,3 +43,19 @@ To see the plan locally, run `pnpm build && node scripts/plan-release.mjs`.
 1. On GitHub, create the environment `npm` with a required reviewer, and allow only the `main` branch.
 2. On npm, add a [trusted publisher](https://docs.npmjs.com/trusted-publishers) to each package: GitHub Actions, repository `Myxogastria0808/mock-filelist`, workflow `release.yaml`, environment `npm`, with `npm publish` allowed. The first publish has to succeed within 2 days, otherwise the configuration expires.
 3. After the first release, set "Publishing access" of each package to "Require two-factor authentication and disallow tokens", and revoke the old npm tokens.
+
+## Dependency updates
+
+[Renovate](renovate.json) updates the dependencies. There are two opposite risks: a new version may be malicious, and an old version may have a known vulnerability.
+
+| Update                                                                              | Wait    | Merge                                             |
+| ----------------------------------------------------------------------------------- | ------- | ------------------------------------------------- |
+| Minor and patch (0.x: patch only) of development dependencies, lockfile maintenance | 7 days  | Automatic on Saturday, only if every check passes |
+| Major                                                                               | 14 days | Manual                                            |
+| `tsup`, `typescript`, `pnpm` (they generate the published files) and GitHub Actions | 14 days | Manual                                            |
+| Fix of a known vulnerability (label `security`)                                     | None    | Manual, as soon as possible                       |
+
+- Malicious versions are usually found within hours or days, so the waiting time filters out most of them. `pnpm-workspace.yaml` enforces it again during the installation, including the transitive dependencies which Renovate cannot see.
+- A fix of a vulnerability is never merged automatically because it skips the waiting time. If pnpm refuses it for being too new, check the release and add the exact version to `minimumReleaseAgeExclude` in `pnpm-workspace.yaml`.
+- If the installation fails with `ERR_PNPM_TRUST_DOWNGRADE`, do not simply exclude the package. Compare the version with its predecessor first, and exclude only that exact version.
+- Merging an update does not publish anything by itself. The weekly release publishes only if the update changed the built files, and only after an approval.
