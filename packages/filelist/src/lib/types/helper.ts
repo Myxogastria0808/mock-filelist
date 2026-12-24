@@ -1,5 +1,5 @@
 import { readFileSync } from 'fs';
-import { LocalFileSource, RemoteFileSource } from './args';
+import type { BlobFileSource, LocalFileSource, RemoteFileSource } from './args';
 
 /* Build Helper Function */
 export const buildFile = (file: File | undefined): File => {
@@ -9,7 +9,7 @@ export const buildFile = (file: File | undefined): File => {
   return file;
 };
 
-export const buildFileList = (files: File[]): FileList => {
+export const buildFileList = (files: Iterable<File>): FileList => {
   const dataTransfer = new DataTransfer();
   for (const file of files) {
     dataTransfer.items.add(file);
@@ -17,28 +17,34 @@ export const buildFileList = (files: File[]): FileList => {
   return dataTransfer.files;
 };
 
+/* Blob Helper Function */
+export const blobFileSourceConverter = (source: BlobFileSource): File =>
+  new File([source.blob], source.name, { type: source.mimeType });
+
 /* Local Class Helper Function */
-export const localFileSourceConverter = (file: LocalFileSource): File => {
-  const buffer = readFileSync(file.filePath);
-  const blob = new Blob([buffer], { type: file.mimeType });
-  return new File([blob], file.name, {
-    type: file.mimeType,
-  });
-};
+export const localFileSourceConverter = (source: LocalFileSource): File =>
+  new File([readFileSync(source.filePath)], source.name, { type: source.mimeType });
 
 /* Remote Class Helper Function */
 export const remoteFileSourceConverter = async (source: RemoteFileSource): Promise<File> => {
-  const object = await fetch(source.url)
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(
-          `Failed to fetch url: ${source.url}, status: ${response.status}, statusText: ${response.statusText}.`
-        );
-      }
-      return response.blob();
-    })
-    .then((blob) => {
-      return new File([blob], source.name, { type: source.mimeType });
-    });
-  return object;
+  const response = await fetch(source.url);
+  if (!response.ok) {
+    throw new Error(
+      `Failed to fetch url: ${source.url}, status: ${response.status}, statusText: ${response.statusText}.`
+    );
+  }
+  return new File([await response.blob()], source.name, { type: source.mimeType });
+};
+
+/**
+ * Starts fetching immediately, but defers the error until the builder is built.
+ *
+ * Without the no-op handler, a request which fails before `build()` is called (or whose result is
+ * replaced by a later `add*()` call) would be reported as an unhandled rejection and crash Node.js.
+ * The returned promise still rejects for whoever awaits it.
+ */
+export const startRemoteFile = (source: RemoteFileSource): Promise<File> => {
+  const file = remoteFileSourceConverter(source);
+  file.catch(() => {});
+  return file;
 };

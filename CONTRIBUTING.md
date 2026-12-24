@@ -1,0 +1,45 @@
+# Contributing
+
+## Development
+
+Node.js and pnpm are provided by the Nix flake (`nix develop` or direnv). Without Nix, use Node.js 22 or later with Corepack.
+
+```bash
+pnpm i
+pnpm build      # packages, examples and docs
+pnpm test       # build and test
+pnpm typecheck
+pnpm lint
+pnpm docs:start # documentation site
+```
+
+| Directory                                                | Content                              |
+| -------------------------------------------------------- | ------------------------------------ |
+| `packages/filelist`, `packages/browser`, `packages/node` | The published packages               |
+| `examples/*`                                             | One example project for each package |
+| `docs`                                                   | Documentation site (Docusaurus)      |
+
+The published packages must not have runtime `dependencies`. This keeps the users out of reach of compromised or vulnerable dependencies.
+
+## Release
+
+The [release workflow](.github/workflows/release.yaml) runs every Sunday, and can be started manually from the Actions tab. For each package it compares the build of `main` with the latest version on npm:
+
+| State                                               | Result                          |
+| --------------------------------------------------- | ------------------------------- |
+| `version` in `package.json` is higher than on npm   | Releases that version           |
+| The code, the types or the manifest differ from npm | Releases the next patch version |
+| No difference (README, tests, tools, ...)           | Nothing                         |
+
+- For a minor or major release, update `version` in `packages/*/package.json` and add the changes to [CHANGELOG.md](CHANGELOG.md).
+- For a patch release, change nothing. The number is computed from npm and is not written back to `package.json`.
+
+The workflow stops before publishing and waits for an approval of the `npm` environment. **Read the diff in the summary of the `plan` job before approving**: it shows exactly what changes for the users. After the approval, the packages are published to npm with provenance, and a GitHub Release `<package>@<version>` is created for each of them.
+
+To see the plan locally, run `pnpm build && node scripts/plan-release.mjs`.
+
+### Setup (once)
+
+1. On GitHub, create the environment `npm` with a required reviewer, and allow only the `main` branch.
+2. On npm, add a [trusted publisher](https://docs.npmjs.com/trusted-publishers) to each package: GitHub Actions, repository `Myxogastria0808/mock-filelist`, workflow `release.yaml`, environment `npm`, with `npm publish` allowed. The first publish has to succeed within 2 days, otherwise the configuration expires.
+3. After the first release, set "Publishing access" of each package to "Require two-factor authentication and disallow tokens", and revoke the old npm tokens.

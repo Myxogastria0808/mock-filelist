@@ -7,7 +7,7 @@ import { server } from '../../mock';
 server.listen();
 
 describe('Validation Test of imageSchema', () => {
-  test.concurrent('Vaild Value', async () => {
+  test.concurrent('Valid Value', async () => {
     const builder = new RemoteFileListBuilder();
     const filelist = await builder
       .addFile({

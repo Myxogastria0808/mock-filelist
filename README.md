@@ -19,8 +19,7 @@ When you use `@mock-filelist/filelist` or `@mock-filelist/browser`, you have to 
 ### `vite.config.ts`
 
 ```typescript
-/// <reference types="vitest" />
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react-swc';
 
 // https://vite.dev/config/
@@ -31,7 +30,6 @@ export default defineConfig({
     environment: 'happy-dom',
   },
 });
-
 ```
 
 If you create zod schema like this, you can use `@mock-filelist/filelist` or `@mock-filelist/browser` like [under the example](https://github.com/Myxogastria0808/mock-filelist?tab=readme-ov-file#mock-filelistfilelist-example)!
@@ -83,9 +81,9 @@ import { imageSchema, ImageSchemaType } from './image'; //<- this sourcecode is 
 import { LocalFileListBuilder } from '@mock-filelist/filelist';
 
 describe('Validation Test of imageSchema', () => {
-  test.concurrent('Vaild Value', async () => {
+  test.concurrent('Valid Value', async () => {
     // ↓ Using @mock-filelist/filelist, you can create a mock FileList type object!
-    let filelist: FileList = new LocalFileListBuilder()
+    const filelist: FileList = new LocalFileListBuilder()
       .addFile({ filePath: 'test_assets/sample.png', name: 'sample.png', mimeType: 'image/png' })
       .build();
     const validInput: ImageSchemaType = {
@@ -99,7 +97,7 @@ describe('Validation Test of imageSchema', () => {
 
 ## About This Repository
 
-This repository has three npm packages named [@mock-filelist/filelist](https://www.npmjs.com/package/@mock-filelist/filelist/), [@mock-fielist/browser](https://www.npmjs.com/package/@mock-filelist/browser/) and [@mock-filelist/node](https://www.npmjs.com/package/@mock-filelist/node/).
+This repository has three npm packages named [@mock-filelist/filelist](https://www.npmjs.com/package/@mock-filelist/filelist/), [@mock-filelist/browser](https://www.npmjs.com/package/@mock-filelist/browser/) and [@mock-filelist/node](https://www.npmjs.com/package/@mock-filelist/node/).
 
 <table>
     <tbody>
@@ -127,7 +125,7 @@ This repository has three npm packages named [@mock-filelist/filelist](https://w
         </tr>
         <tr>
             <td><a href="https://www.npmjs.com/package/@mock-filelist/browser/">@mock-filelist/browser</a></td>
-            <td>Browser<br/>or</br/>Node + happy-dom</td>
+            <td>Browser<br/>or<br/>Node + happy-dom</td>
             <td>✅</td>
             <td>✅</td>
             <td>✅</td>
@@ -149,7 +147,6 @@ This repository has three npm packages named [@mock-filelist/filelist](https://w
 > [!WARNING]
 > If you use `jsdom` instead of `happy-dom`, you **cannot** use `@mock-filelist/filelist` and `@mock-filelist/browser`.
 
-
 ## Documentation
 
 https://myxogastria0808.github.io/mock-filelist/
@@ -161,7 +158,7 @@ https://myxogastria0808.github.io/mock-filelist/
 
 https://www.npmjs.com/package/@mock-filelist/filelist/
 
-### Documentstion
+### Documentation
 
 https://myxogastria0808.github.io/mock-filelist/filelist/
 
@@ -205,13 +202,17 @@ https://github.com/Myxogastria0808/mock-filelist/blob/main/packages/node/README.
 
 https://github.com/Myxogastria0808/mock-filelist/blob/main/examples/node/
 
+## Contributing
+
+See [CONTRIBUTING.md](https://github.com/Myxogastria0808/mock-filelist/blob/main/CONTRIBUTING.md) for the development setup, the release process and the dependency update policy.
+
 ---
 
 ## DeepWiki
 
 > [!WARNING]
 > The accuracy of the contents of generated deepwiki has not been verified by me.
-> 
+>
 > I recommend that you look at a [documentation](https://myxogastria0808.github.io/mock-filelist/).
 
 https://deepwiki.com/Myxogastria0808/mock-filelist/

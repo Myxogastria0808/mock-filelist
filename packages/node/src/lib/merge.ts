@@ -1,16 +1,17 @@
-import { MergeFileListBuilderType } from './types/builder';
+import type { MergeFileListBuilderType } from './types/builder';
 
+/** Merges `File[]`s into one `File[]`. */
 export class MergeFileListBuilder implements MergeFileListBuilderType {
-  private files: File[] = [];
+  private readonly files: File[] = [];
 
+  /** Adds existing `File` objects (`File[]`, `FileList` or any other iterable). */
   addFileObjects(files: Iterable<File>): this {
-    for (const file of files) {
-      this.files.push(file);
-    }
+    this.files.push(...files);
     return this;
   }
 
+  /** Creates a `File[]`. */
   build(): File[] {
-    return this.files;
+    return [...this.files];
   }
 }

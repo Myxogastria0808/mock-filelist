@@ -1,35 +1,32 @@
 {
   "name": "@mock-filelist/browser",
-  "version": "0.0.1",
-  "description": "This package is a mock generator of FileList and File type object for ESModules users.",
+  "version": "0.1.0",
+  "description": "Mock generator of File, FileList and File[] objects from Blobs and URLs, for browsers and Node.js + happy-dom (ES Modules only).",
   "scripts": {
     "build": "tsup",
     "test": "vitest run --typecheck",
-    "pub": "pnpm publish --access=public",
-    "unpub": "pnpm unpublish  dotenv-caster@${npm_config_v}",
-    "typedoc": "pnpm dlx typedoc",
+    "typedoc": "typedoc",
     "coverage": "vitest run --coverage --typecheck",
-    "ui": "vitest run --ui --typecheck"
+    "ui": "vitest run --ui --typecheck",
+    "typecheck": "tsc --noEmit"
   },
   "files": [
     "dist",
-    "package.json",
     "README.md",
     "COPYING"
   ],
   "exports": {
     ".": {
-      "import": {
-        "types": "./dist/index.d.mts",
-        "import": "./dist/index.mjs"
-      }
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
     }
   },
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Myxogastria0808/mock-filelist.git"
+    "url": "git+https://github.com/Myxogastria0808/mock-filelist.git",
+    "directory": "packages/browser"
   },
   "keywords": [
     "mock",
@@ -46,17 +43,19 @@
     "url": "https://github.com/Myxogastria0808/mock-filelist/issues"
   },
   "homepage": "https://myxogastria0808.github.io/mock-filelist/browser/",
-  "dependencies": {
-    "typescript": "catalog:"
-  },
   "devDependencies": {
     "@vitest/coverage-v8": "catalog:",
     "@vitest/ui": "catalog:",
     "happy-dom": "catalog:esmodules",
+    "msw": "catalog:",
     "tsup": "catalog:",
     "typedoc": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:",
     "zod": "catalog:"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false
 }
