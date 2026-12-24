@@ -27,6 +27,7 @@
     "@docusaurus/module-type-aliases": "catalog:docs",
     "@docusaurus/tsconfig": "catalog:docs",
     "@docusaurus/types": "catalog:docs",
+    "@types/react": "catalog:examples",
     "typescript": "catalog:"
   },
   "browserslist": {

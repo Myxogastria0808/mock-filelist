@@ -1,12 +1,12 @@
-import { BlobFileSource, RemoteFileSource } from './args.mts';
+import type { BlobFileSource, RemoteFileSource } from './args.mts';
 
 export type RemoteFileListBuilderType = {
   addBlob(file: BlobFileSource): RemoteFileListBuilderType;
-  addBlobs(files: BlobFileSource[]): RemoteFileListBuilderType;
+  addBlobs(files: Iterable<BlobFileSource>): RemoteFileListBuilderType;
   addFile(file: RemoteFileSource): RemoteFileListBuilderType;
-  addFiles(files: RemoteFileSource[]): RemoteFileListBuilderType;
+  addFiles(files: Iterable<RemoteFileSource>): RemoteFileListBuilderType;
   addFileObject(file: File): RemoteFileListBuilderType;
-  addFileObjects(files: File[]): RemoteFileListBuilderType;
+  addFileObjects(files: Iterable<File>): RemoteFileListBuilderType;
   build(): Promise<FileList>;
   buildFileArray(): Promise<File[]>;
 };

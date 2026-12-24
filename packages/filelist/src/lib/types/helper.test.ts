@@ -34,7 +34,7 @@ describe('helper function test', () => {
     expectTypeOf(file).toEqualTypeOf<File>();
   });
   test.concurrent('remoteFileSourceConverter function test (server error)', async () => {
-    expect(
+    await expect(
       async () =>
         await remoteFileSourceConverter({
           name: 'sample.txt',
@@ -46,7 +46,7 @@ describe('helper function test', () => {
     );
   });
   test.concurrent('remoteFileSourceConverter function test (client error)', async () => {
-    expect(
+    await expect(
       async () =>
         await remoteFileSourceConverter({
           name: 'sample.txt',

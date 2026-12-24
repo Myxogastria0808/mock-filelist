@@ -7,23 +7,26 @@ on:
     branches: ['main']
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       # Install Nix
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
-        with:
-          nix_path: nixpkgs=channel:nixpkgs-unstable
-      # Package Test
-      - name: Package Test
-        run: nix develop --command bash -c "pnpm i && pnpm run test"
-      # @mock-filelist/filelist Example Test
-      - name: Example Test (@mock-filelist/filelist)
-        run: nix develop --command bash -c "pnpm i && pnpm run filelist-example:test"
-      # @mock-filelist/browser Example Test
-      - name: Example Test (@mock-filelist/browser)
-        run: nix develop --command bash -c "pnpm i && pnpm run browser-example:test"
+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      # Build everything (packages, examples and docs) and run every test
+      - name: Build
+        run: nix develop --command bash -c "pnpm i --frozen-lockfile && pnpm build"
+      - name: Typecheck
+        run: nix develop --command pnpm typecheck
+      - name: Lint
+        run: nix develop --command pnpm lint
+      - name: Test
+        run: nix develop --command pnpm test

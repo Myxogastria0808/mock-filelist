@@ -1,0 +1,107 @@
+name: release
+
+# Publishes the packages which differ from npm. See CONTRIBUTING.md.
+on:
+  schedule:
+    # Sunday 12:00 JST, after the Saturday automerge window of Renovate
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release
+
+jobs:
+  # Runs third-party code (build tools, tests), so it gets no credentials.
+  plan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Nix
+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - name: Test and Build
+        run: nix develop --command bash -c "pnpm i --frozen-lockfile && pnpm test"
+      - name: Plan Release
+        id: plan
+        run: nix develop --command node scripts/plan-release.mjs
+      - name: Upload Tarballs
+        if: steps.plan.outputs.count != '0'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: release/
+          if-no-files-found: error
+
+  # Has the permission to publish, so it installs and runs nothing but npm itself.
+  # The `npm` environment requires an approval: check the diff in the summary of the plan job first.
+  publish:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write # npm trusted publishing (no npm token is stored anywhere)
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - name: Download Tarballs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - name: Publish
+        run: |
+          jq -r '.[] | [.name, .version, .tarball] | @tsv' release/releases.json |
+            while IFS=$'\t' read -r name version tarball; do
+              if npm view "$name@$version" version >/dev/null 2>&1; then
+                echo "$name@$version is already published"
+              else
+                npm publish "./release/$tarball" --access public --ignore-scripts </dev/null
+              fi
+            done
+
+  github-release:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Tarballs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - name: Create GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          jq -r '.[] | [.name, .version, .previous, .tarball] | @tsv' release/releases.json |
+            while IFS=$'\t' read -r name version previous tarball; do
+              tag="$name@$version"
+              if gh release view "$tag" >/dev/null 2>&1; then
+                echo "$tag is already released"
+                continue
+              fi
+              # The releases before 0.1.0 were not split by package.
+              start="$name@$previous"
+              [ "$previous" = '0.0.1' ] && start='v0.0.1'
+              latest=false
+              [ "$name" = '@mock-filelist/filelist' ] && latest=true
+              gh release create "$tag" "release/$tarball" --target "$GITHUB_SHA" --title "$tag" \
+                --latest="$latest" --generate-notes --notes-start-tag "$start" \
+                --notes "[npm](https://www.npmjs.com/package/$name/v/$version) / [CHANGELOG](https://github.com/$GH_REPO/blob/main/CHANGELOG.md)" </dev/null
+            done

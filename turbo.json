@@ -3,7 +3,7 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": []
+      "outputs": ["dist/**", "build/**", ".docusaurus/**"]
     },
     "test": {
       "dependsOn": ["build"],
@@ -11,14 +11,21 @@
     },
     "ui": {
       "dependsOn": ["build"],
-      "outputs": []
+      "outputs": ["html/**"]
     },
     "coverage": {
-      "dependsOn": ["build", "test"],
-      "outputs": []
+      "dependsOn": ["build"],
+      "outputs": ["coverage/**"]
     },
     "typedoc": {
-      "dependsOn": ["build", "test"],
+      "dependsOn": ["build"],
+      "outputs": ["typedoc/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "lint": {
       "outputs": []
     }
   }

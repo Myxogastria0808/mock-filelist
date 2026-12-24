@@ -1,7 +1,7 @@
 packages:
   - 'packages/*'
   - 'examples/*'
-  - 'docs/*'
+  - 'docs'
 
 # common dependencies
 catalog:
@@ -12,8 +12,8 @@ catalog:
   tsup: ^8.5.1
   # vitest
   vitest: ^4.1.7
-  "@vitest/coverage-v8": ^4.1.7
-  "@vitest/ui": ^4.1.7
+  '@vitest/coverage-v8': ^4.1.7
+  '@vitest/ui': ^4.1.7
   # depended on by vitest
   zod: ^4.4.3
   # depended on by vitest (fetch API)
@@ -25,25 +25,25 @@ catalogs:
     # depended on by vitest
     happy-dom: ^20.9.0
   commonjs:
-    "@types/node": ^25.9.1
+    '@types/node': ^25.9.1
   react:
     # filelist & browser & docs
     react: ^19.2.6
     react-dom: ^19.2.6
   examples:
     # filelist & browser
-    "@eslint/js": ^10.0.1
-    "@types/react": ^19.2.15
-    "@types/react-dom": ^19.2.3
-    "@vitejs/plugin-react-swc": ^4.3.1
+    '@eslint/js': ^10.0.1
+    '@types/react': ^19.2.15
+    '@types/react-dom': ^19.2.3
+    '@vitejs/plugin-react-swc': ^4.3.1
     eslint: ^10.4.0
     eslint-plugin-react-hooks: ^7.1.1
     eslint-plugin-react-refresh: ^0.5.2
     globals: ^17.6.0
     typescript-eslint: ^8.59.4
     vite: ^8.0.14
-    "@hookform/error-message": ^2.0.1
-    "@hookform/resolvers": ^7.0.0
+    '@hookform/error-message': ^2.0.1
+    '@hookform/resolvers': ^7.0.0
     filepond: ^4.32.12
     filepond-plugin-image-exif-orientation: ^1.0.11
     filepond-plugin-image-preview: ^4.6.12
@@ -51,11 +51,39 @@ catalogs:
     react-hook-form: ^7.76.0
     styled-components: ^6.4.2
   docs:
-    "@docusaurus/core": ^3.10.1
-    "@docusaurus/preset-classic": ^3.10.1
-    "@mdx-js/react": ^3.1.1
+    '@docusaurus/core': ^3.10.1
+    '@docusaurus/preset-classic': ^3.10.1
+    '@mdx-js/react': ^3.1.1
     clsx: ^2.1.1
     prism-react-renderer: ^2.4.1
-    "@docusaurus/module-type-aliases": ^3.10.1
-    "@docusaurus/tsconfig": ^3.10.1
-    "@docusaurus/types": ^3.10.1
+    '@docusaurus/module-type-aliases': ^3.10.1
+    '@docusaurus/tsconfig': ^3.10.1
+    '@docusaurus/types': ^3.10.1
+
+# --- Supply chain hardening (https://pnpm.io/supply-chain-security) ---
+# Never resolve a version published less than 7 days ago (minutes).
+# This also covers transitive dependencies, which Renovate cannot see.
+minimumReleaseAge: 10080
+# Fail when a package loses its publishing trust evidence compared to earlier releases.
+trustPolicy: no-downgrade
+# ...but skip releases older than 180 days: a takeover would have been noticed by then (minutes).
+trustPolicyIgnoreAfter: 259200
+# Exceptions are exact versions only, each one reviewed by diffing it with its predecessor.
+trustPolicyExclude:
+  # Manual backport of the CVE-2026-76844 fix by the usual maintainer; the diff is the fix only.
+  - webpack-dev-middleware@7.4.6
+# Forbid transitive dependencies from git repositories or tarball URLs.
+blockExoticSubdeps: true
+# Dependency install scripts never run. A new package that wants one fails the install
+# until it is reviewed and listed here. None of these are needed to build or test.
+strictDepBuilds: true
+ignoredBuiltDependencies:
+  - '@swc/core'
+  - core-js
+  - esbuild
+  - msw
+
+overrides:
+  # 4.7.1 was published without the trust evidence of earlier releases and could not be
+  # verified. The docs site does not use Algolia search, so stay on 4.7.0.
+  '@docsearch/react@^4': 4.7.0

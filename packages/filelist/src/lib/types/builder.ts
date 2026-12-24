@@ -1,23 +1,23 @@
-import { BlobFileSource, LocalFileSource, RemoteFileSource } from './args';
+import type { BlobFileSource, LocalFileSource, RemoteFileSource } from './args';
 
 export type LocalFileListBuilderType = {
   addBlob(file: BlobFileSource): LocalFileListBuilderType;
-  addBlobs(files: BlobFileSource[]): LocalFileListBuilderType;
+  addBlobs(files: Iterable<BlobFileSource>): LocalFileListBuilderType;
   addFile(file: LocalFileSource): LocalFileListBuilderType;
-  addFiles(files: LocalFileSource[]): LocalFileListBuilderType;
+  addFiles(files: Iterable<LocalFileSource>): LocalFileListBuilderType;
   addFileObject(file: File): LocalFileListBuilderType;
-  addFileObjects(files: File[]): LocalFileListBuilderType;
+  addFileObjects(files: Iterable<File>): LocalFileListBuilderType;
   build(): FileList;
   buildFileArray(): File[];
 };
 
 export type RemoteFileListBuilderType = {
   addBlob(file: BlobFileSource): RemoteFileListBuilderType;
-  addBlobs(files: BlobFileSource[]): RemoteFileListBuilderType;
+  addBlobs(files: Iterable<BlobFileSource>): RemoteFileListBuilderType;
   addFile(file: RemoteFileSource): RemoteFileListBuilderType;
-  addFiles(files: RemoteFileSource[]): RemoteFileListBuilderType;
+  addFiles(files: Iterable<RemoteFileSource>): RemoteFileListBuilderType;
   addFileObject(file: File): RemoteFileListBuilderType;
-  addFileObjects(files: File[]): RemoteFileListBuilderType;
+  addFileObjects(files: Iterable<File>): RemoteFileListBuilderType;
   build(): Promise<FileList>;
   buildFileArray(): Promise<File[]>;
 };

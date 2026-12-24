@@ -3,7 +3,7 @@ import { imageSchema, ImageSchemaType } from './image';
 import { LocalFileListBuilder } from '@mock-filelist/filelist';
 
 describe('Validation Test of imageSchema', () => {
-  test.concurrent('Vaild Value', async () => {
+  test.concurrent('Valid Value', async () => {
     const filelist: FileList = new LocalFileListBuilder()
       .addFile({ filePath: 'test_assets/sample.png', name: 'sample.png', mimeType: 'image/png' })
       .build();

@@ -1,31 +1,29 @@
 {
   "name": "@mock-filelist/node",
-  "version": "0.0.1",
-  "description": "This package is a mock generator of FileList and File type object for CommonJS users.",
+  "version": "0.1.0",
+  "description": "Mock generator of File and File[] objects from local files, Blobs and URLs, for Node.js.",
   "scripts": {
     "build": "tsup",
     "test": "vitest run --typecheck",
-    "pub": "pnpm publish --access=public",
-    "unpub": "pnpm unpublish  dotenv-caster@${npm_config_v}",
-    "typedoc": "pnpm dlx typedoc",
+    "typedoc": "typedoc",
     "coverage": "vitest run --coverage --typecheck",
-    "ui": "vitest run --ui --typecheck"
+    "ui": "vitest run --ui --typecheck",
+    "typecheck": "tsc --noEmit"
   },
   "files": [
     "dist",
-    "package.json",
     "README.md",
     "COPYING"
   ],
   "exports": {
     ".": {
       "import": {
-        "types": "./dist/index.d.ts",
+        "types": "./dist/index.d.mts",
         "default": "./dist/index.mjs"
       },
       "require": {
         "types": "./dist/index.d.ts",
-        "require": "./dist/index.js"
+        "default": "./dist/index.js"
       }
     }
   },
@@ -37,7 +35,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Myxogastria0808/mock-filelist.git"
+    "url": "git+https://github.com/Myxogastria0808/mock-filelist.git",
+    "directory": "packages/node"
   },
   "keywords": [
     "mock",
@@ -46,7 +45,7 @@
     "zod",
     "test",
     "typescript",
-    "CommponJS"
+    "CommonJS"
   ],
   "author": "Myxogastria0808",
   "license": "MIT",
@@ -54,17 +53,19 @@
     "url": "https://github.com/Myxogastria0808/mock-filelist/issues"
   },
   "homepage": "https://myxogastria0808.github.io/mock-filelist/node/",
-  "dependencies": {
-    "typescript": "catalog:"
-  },
   "devDependencies": {
     "@types/node": "catalog:commonjs",
     "@vitest/coverage-v8": "catalog:",
     "@vitest/ui": "catalog:",
+    "msw": "catalog:",
     "tsup": "catalog:",
     "typedoc": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:",
     "zod": "catalog:"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false
 }

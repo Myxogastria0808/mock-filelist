@@ -1,86 +1,105 @@
-import { BlobFileSource, LocalFileSource } from './types/args';
-import { LocalFileBuilderType, LocalFileListBuilderType } from './types/builder';
-import { buildFile, buildFileList, localFileSourceConverter } from './types/helper';
+import type { BlobFileSource, LocalFileSource } from './types/args';
+import type { LocalFileBuilderType, LocalFileListBuilderType } from './types/builder';
+import { blobFileSourceConverter, buildFile, buildFileList, localFileSourceConverter } from './types/helper';
 
+/** Builds a `FileList` (or a `File[]`) from local files, `Blob`s and `File` objects. */
 export class LocalFileListBuilder implements LocalFileListBuilderType {
-  private files: File[] = [];
+  private readonly files: File[] = [];
 
+  /** Adds a file created from a `Blob`. */
   addBlob(blob: BlobFileSource): this {
-    const object = new File([blob.blob], blob.name, {
-      type: blob.mimeType,
-    });
-    this.files.push(object);
+    this.files.push(blobFileSourceConverter(blob));
     return this;
   }
 
-  addBlobs(blobs: BlobFileSource[]): this {
+  /** Adds files created from `Blob`s. */
+  addBlobs(blobs: Iterable<BlobFileSource>): this {
     for (const blob of blobs) {
-      const object = new File([blob.blob], blob.name, {
-        type: blob.mimeType,
-      });
-      this.files.push(object);
+      this.addBlob(blob);
     }
     return this;
   }
 
+  /**
+   * Adds a file read from the local file system.
+   *
+   * @throws If the file cannot be read.
+   */
   addFile(file: LocalFileSource): this {
-    const object = localFileSourceConverter(file);
-    this.files.push(object);
+    this.files.push(localFileSourceConverter(file));
     return this;
   }
 
-  addFiles(files: LocalFileSource[]): this {
+  /**
+   * Adds files read from the local file system.
+   *
+   * @throws If one of the files cannot be read.
+   */
+  addFiles(files: Iterable<LocalFileSource>): this {
     for (const file of files) {
-      const object = localFileSourceConverter(file);
-      this.files.push(object);
+      this.addFile(file);
     }
     return this;
   }
 
+  /** Adds an existing `File` object. */
   addFileObject(file: File): this {
     this.files.push(file);
     return this;
   }
 
+  /** Adds existing `File` objects (`File[]`, `FileList` or any other iterable). */
   addFileObjects(files: Iterable<File>): this {
-    for (const file of files) {
-      this.files.push(file);
-    }
+    this.files.push(...files);
     return this;
   }
 
+  /** Creates a `FileList`. */
   build(): FileList {
     return buildFileList(this.files);
   }
 
+  /** Creates a `File[]`. */
   buildFileArray(): File[] {
-    return this.files;
+    return [...this.files];
   }
 }
 
+/**
+ * Builds a single `File` from a local file, a `Blob` or a `File` object.
+ *
+ * The file added last is used.
+ */
 export class LocalFileBuilder implements LocalFileBuilderType {
   private file: File | undefined;
-  constructor() {
-    this.file = undefined;
-  }
 
+  /** Uses a file created from a `Blob`. */
   addBlob(blob: BlobFileSource): this {
-    this.file = new File([blob.blob], blob.name, {
-      type: blob.mimeType,
-    });
+    this.file = blobFileSourceConverter(blob);
     return this;
   }
 
+  /**
+   * Uses a file read from the local file system.
+   *
+   * @throws If the file cannot be read.
+   */
   addFile(file: LocalFileSource): this {
     this.file = localFileSourceConverter(file);
     return this;
   }
 
+  /** Uses an existing `File` object. */
   addFileObject(file: File): this {
     this.file = file;
     return this;
   }
 
+  /**
+   * Returns the `File`.
+   *
+   * @throws If no file has been added.
+   */
   build(): File {
     return buildFile(this.file);
   }

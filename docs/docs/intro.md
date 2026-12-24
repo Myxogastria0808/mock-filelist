@@ -2,46 +2,97 @@
 sidebar_position: 1
 ---
 
-# Tutorial Intro
+# Getting Started
 
-Let's discover **Docusaurus in less than 5 minutes**.
+`mock-filelist` creates mock `File`, `FileList` and `File[]` objects for tests, for example to test a [zod](https://zod.dev/) schema of a file input with [Vitest](https://vitest.dev/).
 
-## Getting Started
+A `FileList` has no public constructor, so it cannot be created directly. The builders of `mock-filelist` do it for you.
 
-Get started by **creating a new site**.
+## Choose a package
 
-Or **try Docusaurus immediately** with **[docusaurus.new](https://docusaurus.new)**.
+| Package                                           | Environment                     | Creates                      | Reads                      |
+| ------------------------------------------------- | ------------------------------- | ---------------------------- | -------------------------- |
+| [@mock-filelist/filelist](./packages/filelist.md) | Node.js + happy-dom             | `File`, `FileList`, `File[]` | Local files, URLs, `Blob`s |
+| [@mock-filelist/browser](./packages/browser.md)   | Browser, or Node.js + happy-dom | `File`, `FileList`, `File[]` | URLs, `Blob`s              |
+| [@mock-filelist/node](./packages/node.md)         | Node.js                         | `File`, `File[]`             | Local files, URLs, `Blob`s |
 
-### What you'll need
+If you are not sure, use `@mock-filelist/filelist`.
 
-- [Node.js](https://nodejs.org/en/download/) version 18.0 or above:
-  - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
+:::warning
 
-## Generate a new site
+`jsdom` is not supported. Use `happy-dom` for `@mock-filelist/filelist` and `@mock-filelist/browser`.
 
-Generate a new Docusaurus site using the **classic template**.
+:::
 
-The classic template will automatically be added to your project after you run the command:
+## Example
 
-```bash
-npm init docusaurus@latest my-website classic
-```
-
-You can type this command into Command Prompt, Powershell, Terminal, or any other integrated terminal of your code editor.
-
-The command also installs all necessary dependencies you need to run Docusaurus.
-
-## Start your site
-
-Run the development server:
+Install the packages.
 
 ```bash
-cd my-website
-npm run start
+npm install --save-dev @mock-filelist/filelist happy-dom vitest
+npm install zod
 ```
 
-The `cd` command changes the directory you're working with. In order to work with your newly created Docusaurus site, you'll need to navigate the terminal there.
+Run the tests in the `happy-dom` environment.
 
-The `npm run start` command builds your website locally and serves it through a development server, ready for you to view at http://localhost:3000/.
+```typescript title="vitest.config.ts"
+import { defineConfig } from 'vitest/config';
 
-Open `docs/intro.md` (this page) and edit some lines: the site **reloads automatically** and displays your changes.
+export default defineConfig({
+  test: {
+    environment: 'happy-dom',
+  },
+});
+```
+
+This is the schema to test.
+
+```typescript title="image.ts"
+import { z } from 'zod';
+
+//Acceptable MIME types
+const ACCEPT_MIME_TYPES: string[] = ['image/png', 'image/jpeg', 'image/webp'];
+//Allowable file size
+const MAX_SIZE: number = 1024 * 1024 * 100; //100MB
+
+const imageSchema = z.object({
+  image: z
+    .custom<FileList>()
+    .refine((files) => 0 < files.length, {
+      message: 'Attachment of image files is required.',
+    })
+    .refine((files) => 0 < files.length && files.length < 2, {
+      message: 'Only one image file can be attached.',
+    })
+    .refine((files) => Array.from(files).every((file) => file.size < MAX_SIZE), {
+      message: 'Image files can be attached up to 100MB.',
+    })
+    .refine((files) => Array.from(files).every((file) => ACCEPT_MIME_TYPES.includes(file.type)), {
+      message: 'You can attach jpeg, jpg, png, and webp image files.',
+    }),
+});
+
+export { imageSchema };
+export type ImageSchemaType = z.infer<typeof imageSchema>;
+```
+
+Create a mock `FileList` and validate it.
+
+```typescript title="image.test.ts"
+import { describe, expect, test } from 'vitest';
+import { imageSchema, ImageSchemaType } from './image';
+import { LocalFileListBuilder } from '@mock-filelist/filelist';
+
+describe('Validation Test of imageSchema', () => {
+  test.concurrent('Valid Value', async () => {
+    const filelist: FileList = new LocalFileListBuilder()
+      .addFile({ filePath: 'test_assets/sample.png', name: 'sample.png', mimeType: 'image/png' })
+      .build();
+    const validInput: ImageSchemaType = {
+      image: filelist,
+    };
+    const result = imageSchema.safeParse(validInput);
+    expect(result.success).toBe(true);
+  });
+});
+```
