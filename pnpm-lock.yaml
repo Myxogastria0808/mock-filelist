@@ -106,9 +106,6 @@ catalogs:
     react-filepond:
       specifier: ^7.1.3
       version: 7.1.3
-    react-hook-form:
-      specifier: ^7.76.0
-      version: 7.93.0
     styled-components:
       specifier: ^6.4.2
       version: 6.7.0
@@ -187,10 +184,10 @@ importers:
     dependencies:
       '@hookform/error-message':
         specifier: catalog:examples
-        version: 2.0.1(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.93.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+        version: 2.0.1(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@hookform/resolvers':
         specifier: catalog:examples
-        version: 7.0.22(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(joi@17.13.9)(react-hook-form@7.93.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
+        version: 7.0.22(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(joi@17.13.9)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
       '@types/node':
         specifier: catalog:commonjs
         version: 25.9.13
@@ -214,7 +211,7 @@ importers:
         version: 7.1.3(filepond@4.32.16)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-hook-form:
         specifier: catalog:examples
-        version: 7.93.0(@types/react@19.3.4)(react@19.3.1)
+        version: 7.94.0(@types/react@19.3.4)(react@19.3.1)
       styled-components:
         specifier: catalog:examples
         version: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -272,10 +269,10 @@ importers:
     dependencies:
       '@hookform/error-message':
         specifier: catalog:examples
-        version: 2.0.1(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.93.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+        version: 2.0.1(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@hookform/resolvers':
         specifier: catalog:examples
-        version: 7.0.22(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(joi@17.13.9)(react-hook-form@7.93.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
+        version: 7.0.22(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(joi@17.13.9)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
       '@types/node':
         specifier: catalog:commonjs
         version: 25.9.13
@@ -299,7 +296,7 @@ importers:
         version: 7.1.3(filepond@4.32.16)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-hook-form:
         specifier: catalog:examples
-        version: 7.93.0(@types/react@19.3.4)(react@19.3.1)
+        version: 7.94.0(@types/react@19.3.4)(react@19.3.1)
       styled-components:
         specifier: catalog:examples
         version: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -6144,8 +6141,8 @@ packages:
       react: 16 - 19
       react-dom: 16 - 19
 
-  react-hook-form@7.93.0:
-    resolution: {integrity: sha512-2SOCGeOwo6l9e9ztFj43WaqfxHYmum0hPtESqbfLxMJVdcDtHk6SU0Jp5ErBDNYilCO6hRJeMu79cqZuMQAhsA==}
+  react-hook-form@7.94.0:
+    resolution: {integrity: sha512-ebG11u+E3Lu652Gvm5aoX6UjUnbXttjXfdUWMPYnrw8qzEnYHvicgruSyX0ITOxhKABm6Mzaswbe568ZUzDvEA==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       '@types/react': '*'
@@ -9682,16 +9679,16 @@ snapshots:
     dependencies:
       '@hapi/hoek': 9.3.0
 
-  '@hookform/error-message@2.0.1(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.93.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)':
+  '@hookform/error-message@2.0.1(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      react-hook-form: 7.93.0(@types/react@19.3.4)(react@19.3.1)
+      react-hook-form: 7.94.0(@types/react@19.3.4)(react@19.3.1)
 
-  '@hookform/resolvers@7.0.22(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(joi@17.13.9)(react-hook-form@7.93.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)':
+  '@hookform/resolvers@7.0.22(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(joi@17.13.9)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)':
     dependencies:
       '@standard-schema/utils': 0.3.0
-      react-hook-form: 7.93.0(@types/react@19.3.4)(react@19.3.1)
+      react-hook-form: 7.94.0(@types/react@19.3.4)(react@19.3.1)
     optionalDependencies:
       '@standard-schema/spec': 1.1.0
       ajv: 8.20.0
@@ -14396,7 +14393,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  react-hook-form@7.93.0(@types/react@19.3.4)(react@19.3.1):
+  react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
