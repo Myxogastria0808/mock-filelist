@@ -47,7 +47,8 @@
     "docs:write-heading-ids": "pnpm -C docs docusaurus write-heading-ids",
     "docs:typecheck": "pnpm -C docs typecheck",
     "typecheck": "turbo run typecheck",
-    "lint": "turbo run lint"
+    "lint": "turbo run lint",
+    "prepare": "lefthook install"
   },
   "engines": {
     "node": ">=20.0.0",
@@ -77,6 +78,8 @@
   "homepage": "https://myxogastria0808.github.io/mock-filelist/",
   "packageManager": "pnpm@10.34.10",
   "devDependencies": {
+    "lefthook": "^2.3.3",
+    "prettier": "^3.10.3",
     "turbo": "^2.9.14"
   },
   "private": true

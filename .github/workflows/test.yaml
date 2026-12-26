@@ -11,6 +11,9 @@ permissions:
   contents: read
 
 jobs:
+  lefthook:
+    uses: ./.github/workflows/lefthook.yaml
+
   test:
     runs-on: ubuntu-latest
     steps:
@@ -24,9 +27,5 @@ jobs:
       # Build everything (packages, examples and docs) and run every test
       - name: Build
         run: nix develop --command bash -c "pnpm i --frozen-lockfile && pnpm build"
-      - name: Typecheck
-        run: nix develop --command pnpm typecheck
-      - name: Lint
-        run: nix develop --command pnpm lint
       - name: Test
         run: nix develop --command pnpm test
