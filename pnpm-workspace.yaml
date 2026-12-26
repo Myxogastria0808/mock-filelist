@@ -81,6 +81,7 @@ ignoredBuiltDependencies:
   - '@swc/core'
   - core-js
   - esbuild
+  - lefthook
   - msw
 
 overrides:

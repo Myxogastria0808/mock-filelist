@@ -19,6 +19,14 @@ pnpm docs:start # documentation site
 | `examples/*`                                             | One example project for each package |
 | `docs`                                                   | Documentation site (Docusaurus)      |
 
+### Git hooks
+
+[lefthook](https://github.com/evilmartians/lefthook) runs the type check, Prettier, the lint, the build and gitleaks before every commit ([lefthook.yml](lefthook.yml)). `pnpm i` installs the hooks. gitleaks comes from the Nix dev shell; without Nix, install it yourself.
+
+In CI, the `test` workflow calls the [lefthook workflow](.github/workflows/lefthook.yaml), which runs the hooks on all files, fails if they change a file, and scans the history with gitleaks.
+
+### Dependencies
+
 The published packages must not have runtime `dependencies`. This keeps the users out of reach of compromised or vulnerable dependencies.
 
 ## Release
