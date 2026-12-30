@@ -2,11 +2,14 @@
 
 [![Test](https://github.com/Myxogastria0808/mock-filelist/actions/workflows/test.yaml/badge.svg)](https://github.com/Myxogastria0808/mock-filelist/actions/workflows/test.yaml)
 [![Docs](https://github.com/Myxogastria0808/mock-filelist/actions/workflows/docs.yaml/badge.svg)](https://github.com/Myxogastria0808/mock-filelist/actions/workflows/docs.yaml)
-![GitHub Release](https://img.shields.io/github/v/release/Myxogastria0808/mock-filelist)
+[![GitHub Release (filelist)](https://img.shields.io/github/v/release/Myxogastria0808/mock-filelist?filter=%40mock-filelist%2Ffilelist%40*)](https://github.com/Myxogastria0808/mock-filelist/releases?q=%22%40mock-filelist%2Ffilelist%22)
+[![GitHub Release (browser)](https://img.shields.io/github/v/release/Myxogastria0808/mock-filelist?filter=%40mock-filelist%2Fbrowser%40*)](https://github.com/Myxogastria0808/mock-filelist/releases?q=%22%40mock-filelist%2Fbrowser%22)
+[![GitHub Release (node)](https://img.shields.io/github/v/release/Myxogastria0808/mock-filelist?filter=%40mock-filelist%2Fnode%40*)](https://github.com/Myxogastria0808/mock-filelist/releases?q=%22%40mock-filelist%2Fnode%22)
 ![GitHub License](https://img.shields.io/github/license/Myxogastria0808/mock-filelist)
 ![Vitest](https://img.shields.io/badge/-vitest-6e9f18?style=flat&logo=vitest&logoColor=ffffff)
 ![Typedoc](https://img.shields.io/badge/docs-typedoc-blue?style=flat-square&logo=typescript&logoColor=white)
 [![RenovateBot](https://img.shields.io/badge/RenovateBot-1A1F6C?logo=renovate&logoColor=fff)](#)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Myxogastria0808/mock-filelist)
 
 `mock-filelist` is a mock (File | FileList | File[]) generator.
 

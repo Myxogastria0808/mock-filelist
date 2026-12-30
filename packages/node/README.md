@@ -3,7 +3,7 @@
 [![Test](https://github.com/Myxogastria0808/mock-filelist/actions/workflows/node-test.yaml/badge.svg)](https://github.com/Myxogastria0808/mock-filelist/actions/workflows/node-test.yaml)
 [![Docs](https://github.com/Myxogastria0808/mock-filelist/actions/workflows/docs.yaml/badge.svg)](https://github.com/Myxogastria0808/mock-filelist/actions/workflows/docs.yaml)
 [![NPM Version](https://img.shields.io/npm/v/@mock-filelist/node.svg)](https://www.npmjs.com/package/@mock-filelist/node)
-![GitHub Release](https://img.shields.io/github/v/release/Myxogastria0808/mock-filelist)
+[![GitHub Release](https://img.shields.io/github/v/release/Myxogastria0808/mock-filelist?filter=%40mock-filelist%2Fnode%40*)](https://github.com/Myxogastria0808/mock-filelist/releases?q=%22%40mock-filelist%2Fnode%22)
 ![NPM Type Definitions](https://img.shields.io/npm/types/@mock-filelist/node)
 [![Download NPM](https://img.shields.io/npm/dm/@mock-filelist/node.svg?style=flat)](https://www.npmjs.com/package/@mock-filelist/node)
 [![NPM Downloads All Time](https://badgen.net/npm/dt/@mock-filelist/node?label=downloads%20all%20time&color=cyan)](https://www.npmjs.com/package/@mock-filelist/node)
